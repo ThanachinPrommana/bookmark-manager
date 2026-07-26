@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCollectionDto } from './dto/create-collection.dto';
 import { UpdateCollectionDto } from './dto/update-collection.dto';
+import { ReplaceCollectionDto } from './dto/replace-collection.dto';
 
 @Injectable()
 export class CollectionsService {
@@ -26,12 +27,33 @@ export class CollectionsService {
     return collection;
   }
 
+  /** GET /collections/:id/bookmarks — คืน bookmarks ทั้งหมดใน collection นี้ */
+  async findBookmarks(id: string, ownerId: string) {
+    // ตรวจสอบก่อนว่า collection เป็นของ user คนนี้
+    await this.findOne(id, ownerId);
+
+    return this.prisma.bookmark.findMany({
+      where: { collectionId: id, ownerId },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
   async create(dto: CreateCollectionDto, ownerId: string) {
     return this.prisma.collection.create({
       data: {
         name: dto.name,
         ownerId,
       },
+    });
+  }
+
+  /** PUT /collections/:id — replace all fields */
+  async replace(id: string, dto: ReplaceCollectionDto, ownerId: string) {
+    await this.findOne(id, ownerId);
+
+    return this.prisma.collection.update({
+      where: { id },
+      data: { name: dto.name },
     });
   }
 

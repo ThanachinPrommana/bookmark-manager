@@ -2,6 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateBookmarkDto } from './dto/create-bookmark.dto';
 import { UpdateBookmarkDto } from './dto/update-bookmark.dto';
+import { ReplaceBookmarkDto } from './dto/replace-bookmark.dto';
+
 @Injectable()
 export class BookmarksService {
   constructor(private readonly prisma: PrismaService) {}
@@ -41,6 +43,20 @@ export class BookmarksService {
     }
 
     return bookmark;
+  }
+
+  /** PUT /bookmarks/:id — replace all fields */
+  async replace(id: string, ownerId: string, dto: ReplaceBookmarkDto) {
+    await this.findOne(id, ownerId);
+
+    return this.prisma.bookmark.update({
+      where: { id },
+      data: {
+        title: dto.title,
+        url: dto.url,
+        collectionId: dto.collectionId ?? null,
+      },
+    });
   }
 
   async update(id: string, ownerId: string, dto: UpdateBookmarkDto) {

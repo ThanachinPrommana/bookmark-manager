@@ -58,3 +58,18 @@ export const updateBookmark = async (
 
   return response.json();
 };
+
+export const deleteBookmark = async (token: string, id: string) => {
+  const response = await fetch(`${API_URL}/bookmarks/${id}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to delete bookmark');
+  }
+
+  return response.json();
+};

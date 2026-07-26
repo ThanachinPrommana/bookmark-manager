@@ -24,7 +24,7 @@ import {
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import BookmarkIcon from '@mui/icons-material/Bookmark';
-import { getBookmarks, createBookmark } from '../api/bookmarks';
+import { getBookmarks, createBookmark, deleteBookmark } from '../api/bookmarks';
 import { collectionsApi, Collection } from '../api/collections';
 
 export interface Bookmark {
@@ -32,9 +32,9 @@ export interface Bookmark {
   title: string;
   url: string;
   ownerId: string;
-  collectionId?: string;
+  collectionId?: string | null;
   createdAt: string;
-  createdAt: string;
+  updatedAt: string;
 }
 
 export interface BookmarkListProps {
@@ -116,6 +116,17 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
     }
   };
 
+  const handleDelete = async (id: string) => {
+    if (!window.confirm('Delete this bookmark?')) return;
+    try {
+      const token = await getAccessTokenSilently();
+      await deleteBookmark(token, id);
+      fetchBookmarks();
+    } catch (error) {
+      console.error('Error deleting bookmark:', error);
+    }
+  };
+
   if (loading) {
     return (
       <Box display="flex" justifyContent="center" mt={4}>
@@ -149,7 +160,7 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
                 key={bookmark.id}
                 divider
                 secondaryAction={
-                  <IconButton edge="end" aria-label="delete" onClick={() => {}}>
+                  <IconButton edge="end" aria-label="delete" onClick={() => handleDelete(bookmark.id)}>
                     <DeleteIcon />
                   </IconButton>
                 }
