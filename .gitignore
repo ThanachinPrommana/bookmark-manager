@@ -124,7 +124,7 @@ dist-ssr
 dist
 
 # Agent tools (not part of submission)
-.agent/
+.agents/
 .gemini/
 
 # SQLite dev database (not for source control)

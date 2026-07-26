@@ -92,6 +92,8 @@ The frontend will be available at: **http://localhost:3000**
 
 All API routes require a valid Auth0 Access Token in the `Authorization: Bearer <token>` header.
 
+**Rationale:** We accept the Auth0 Access Token (rather than the ID Token) because Access Tokens are explicitly designed for authorizing API access to third-party resources, whereas ID Tokens are strictly meant for client-side user authentication.
+
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/me` | Get current user info |

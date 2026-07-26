@@ -27,6 +27,7 @@ For each phase, I provided the agent with:
 1. A specific **plan file** (e.g., `plans/bookmark-manager/02-collections.md`) describing the acceptance criteria.
 2. **Steering corrections** when the AI generated code that did not match the intended design (see `API_DESIGN.md` Mistakes section).
 3. **Context files** (`CONTEXT.md`, `DECISIONS.md`) that the agent was instructed to read before writing code, establishing the ubiquitous language.
+4. **Security Prompt Template** (`/.agent/security-guardrails.txt`) which was injected into the agent's context during backend generation to strictly enforce IDOR protection proactively rather than reactively.
 
 ## AI Performance
 

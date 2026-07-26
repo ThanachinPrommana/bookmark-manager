@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Container,
   Typography,
@@ -23,12 +24,10 @@ import FolderIcon from '@mui/icons-material/Folder';
 import { collectionsApi } from '../api/collections';
 import type { Collection } from '../api/collections';
 
-export interface CollectionListProps {
-  selectedCollectionId?: string | null;
-  onSelectCollection?: (id: string | null) => void;
-}
-
-export const CollectionList = ({ selectedCollectionId, onSelectCollection }: CollectionListProps) => {
+export const CollectionList = () => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const selectedCollectionId = searchParams.get('collection') || 'all';
   const { getAccessTokenSilently } = useAuth0();
   const [collections, setCollections] = useState<Collection[]>([]);
   const [loading, setLoading] = useState(true);
@@ -95,9 +94,7 @@ export const CollectionList = ({ selectedCollectionId, onSelectCollection }: Col
     try {
       const token = await getAccessTokenSilently();
       await collectionsApi.delete(id, token);
-      if (selectedCollectionId === id && onSelectCollection) {
-        onSelectCollection('all');
-      }
+      // Removed onSelectCollection call
       fetchCollections();
     } catch (error) {
       console.error('Error deleting collection:', error);
@@ -134,7 +131,7 @@ export const CollectionList = ({ selectedCollectionId, onSelectCollection }: Col
           <List>
             <ListItem 
               component="div"
-              onClick={() => onSelectCollection && onSelectCollection('all')}
+              onClick={() => navigate('/bookmarks?collection=all')}
               sx={{ cursor: 'pointer', bgcolor: selectedCollectionId === 'all' ? 'action.selected' : 'inherit' }}
               divider
             >
@@ -143,7 +140,7 @@ export const CollectionList = ({ selectedCollectionId, onSelectCollection }: Col
             </ListItem>
             <ListItem 
               component="div"
-              onClick={() => onSelectCollection && onSelectCollection('uncategorized')}
+              onClick={() => navigate('/bookmarks?collection=uncategorized')}
               sx={{ cursor: 'pointer', bgcolor: selectedCollectionId === 'uncategorized' ? 'action.selected' : 'inherit' }}
               divider
             >
@@ -155,7 +152,7 @@ export const CollectionList = ({ selectedCollectionId, onSelectCollection }: Col
                 key={collection.id}
                 divider
                 component="div"
-                onClick={() => onSelectCollection && onSelectCollection(collection.id)}
+                onClick={() => navigate(`/bookmarks?collection=${collection.id}`)}
                 sx={{ cursor: 'pointer', bgcolor: selectedCollectionId === collection.id ? 'action.selected' : 'inherit' }}
                 secondaryAction={
                   <Box>

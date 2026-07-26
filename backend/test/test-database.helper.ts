@@ -86,6 +86,18 @@ export class TestPrismaService {
         return Promise.resolve(db.prepare(query).get(...params) || null);
       },
       
+      findUnique: ({ where }: any = {}) => {
+        let query = 'SELECT * FROM Collection WHERE 1=1';
+        const params: any[] = [];
+        
+        if (where?.id) {
+          query += ' AND id = ?';
+          params.push(where.id);
+        }
+        
+        return Promise.resolve(db.prepare(query).get(...params) || null);
+      },
+      
       create: ({ data }: any) => {
         const id = generateId();
         const now = new Date().toISOString();

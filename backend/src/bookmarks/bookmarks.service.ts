@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateBookmarkDto } from './dto/create-bookmark.dto';
 import { UpdateBookmarkDto } from './dto/update-bookmark.dto';
@@ -8,7 +8,25 @@ import { ReplaceBookmarkDto } from './dto/replace-bookmark.dto';
 export class BookmarksService {
   constructor(private readonly prisma: PrismaService) {}
 
+  private async validateCollectionOwnership(collectionId: string, ownerId: string) {
+    if (!collectionId) return;
+    const collection = await this.prisma.collection.findUnique({
+      where: { id: collectionId },
+    });
+    
+    if (!collection) {
+      throw new NotFoundException(`Collection not found`);
+    }
+    
+    if (collection.ownerId !== ownerId) {
+      throw new ForbiddenException(`You do not own this collection`);
+    }
+  }
+
   async create(dto: CreateBookmarkDto, ownerId: string) {
+    if (dto.collectionId) {
+      await this.validateCollectionOwnership(dto.collectionId, ownerId);
+    }
     return this.prisma.bookmark.create({
       data: {
         title: dto.title,
@@ -48,6 +66,9 @@ export class BookmarksService {
   /** PUT /bookmarks/:id — replace all fields */
   async replace(id: string, ownerId: string, dto: ReplaceBookmarkDto) {
     await this.findOne(id, ownerId);
+    if (dto.collectionId) {
+      await this.validateCollectionOwnership(dto.collectionId, ownerId);
+    }
 
     return this.prisma.bookmark.update({
       where: { id },
@@ -61,6 +82,9 @@ export class BookmarksService {
 
   async update(id: string, ownerId: string, dto: UpdateBookmarkDto) {
     await this.findOne(id, ownerId);
+    if (dto.collectionId) {
+      await this.validateCollectionOwnership(dto.collectionId, ownerId);
+    }
 
     return this.prisma.bookmark.update({
       where: { id },
