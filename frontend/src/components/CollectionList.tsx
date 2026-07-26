@@ -20,7 +20,8 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import FolderIcon from '@mui/icons-material/Folder';
-import { collectionsApi, Collection } from '../api/collections';
+import { collectionsApi } from '../api/collections';
+import type { Collection } from '../api/collections';
 
 export interface CollectionListProps {
   selectedCollectionId?: string | null;
@@ -105,7 +106,7 @@ export const CollectionList = ({ selectedCollectionId, onSelectCollection }: Col
 
   if (loading) {
     return (
-      <Box display="flex" justifyContent="center" mt={4}>
+      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
         <CircularProgress />
       </Box>
     );
@@ -113,7 +114,7 @@ export const CollectionList = ({ selectedCollectionId, onSelectCollection }: Col
 
   return (
     <Container maxWidth="md" sx={{ mt: 4 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
         <Typography variant="h4" component="h1">
           My Collections
         </Typography>

@@ -25,7 +25,8 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import BookmarkIcon from '@mui/icons-material/Bookmark';
 import { getBookmarks, createBookmark, deleteBookmark } from '../api/bookmarks';
-import { collectionsApi, Collection } from '../api/collections';
+import { collectionsApi } from '../api/collections';
+import type { Collection } from '../api/collections';
 
 export interface Bookmark {
   id: string;
@@ -129,7 +130,7 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
 
   if (loading) {
     return (
-      <Box display="flex" justifyContent="center" mt={4}>
+      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
         <CircularProgress />
       </Box>
     );
@@ -137,7 +138,7 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
 
   return (
     <Container maxWidth="md" sx={{ mt: 4 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
         <Typography variant="h4" component="h1">
           My Bookmarks
         </Typography>
