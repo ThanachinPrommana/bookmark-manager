@@ -1,7 +1,6 @@
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { PrismaClient } from '../generated/prisma/client.js';
-import Database from 'better-sqlite3';
 
 @Injectable()
 export class PrismaService
@@ -10,8 +9,7 @@ export class PrismaService
 {
   constructor() {
     const dbUrl = process.env.DATABASE_URL ?? 'file:./dev.db';
-    const sqlite = new Database(dbUrl.replace('file:', ''));
-    const adapter = new PrismaBetterSqlite3(sqlite);
+    const adapter = new PrismaBetterSqlite3({ url: dbUrl.replace('file:', '') });
     super({ adapter });
   }
 
