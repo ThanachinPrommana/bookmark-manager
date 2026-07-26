@@ -1,0 +1,27 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": ["ts-jest", {
+      "tsconfig": {
+        "module": "CommonJS",
+        "moduleResolution": "Node",
+        "esModuleInterop": true,
+        "resolvePackageJsonExports": false,
+        "isolatedModules": true,
+        "skipLibCheck": true,
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "allowSyntheticDefaultImports": true
+      }
+    }]
+  },
+  "transformIgnorePatterns": [
+    "node_modules/(?!(jose|jwks-rsa)/)"
+  ],
+  "moduleNameMapper": {
+    "^.+/generated/prisma/client\\.js$": "<rootDir>/__mocks__/prisma-client.ts"
+  }
+}
