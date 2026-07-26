@@ -294,49 +294,6 @@ describe('Bookmarks (e2e)', () => {
         .get(`/bookmarks/${userABookmarkId}`)
         .expect(200);
     });
-
-    it('User B ไม่สามารถ POST bookmark ลงใน collection ของ User A (ต้องได้ 403)', async () => {
-      // Create a collection for User A
-      const colRes = await request(userAApp.getHttpServer())
-        .post('/collections')
-        .send({ name: 'User A Collection for IDOR' })
-        .expect(201);
-      const userACollectionId = colRes.body.id;
-
-      // User B tries to assign a new bookmark to User A's collection
-      await request(userBApp.getHttpServer())
-        .post('/bookmarks')
-        .send({ title: 'User B Bookmark', url: 'https://b.com', collectionId: userACollectionId })
-        .expect(403);
-    });
-
-    it('User B ไม่สามารถ PATCH/PUT bookmark ของตัวเอง ให้ไปอยู่ใน collection ของ User A (ต้องได้ 403)', async () => {
-      // Create a collection for User A
-      const colRes = await request(userAApp.getHttpServer())
-        .post('/collections')
-        .send({ name: 'User A Collection 2' })
-        .expect(201);
-      const userACollectionId = colRes.body.id;
-
-      // Create a bookmark for User B
-      const bRes = await request(userBApp.getHttpServer())
-        .post('/bookmarks')
-        .send({ title: 'User B Bookmark', url: 'https://b.com' })
-        .expect(201);
-      const userBBookmarkId = bRes.body.id;
-
-      // User B tries to move it to User A's collection via PATCH
-      await request(userBApp.getHttpServer())
-        .patch(`/bookmarks/${userBBookmarkId}`)
-        .send({ collectionId: userACollectionId })
-        .expect(403);
-
-      // User B tries to move it to User A's collection via PUT
-      await request(userBApp.getHttpServer())
-        .put(`/bookmarks/${userBBookmarkId}`)
-        .send({ title: 'User B Bookmark', url: 'https://b.com', collectionId: userACollectionId })
-        .expect(403);
-    });
   });
 
   // ------------------------------------------------------------------

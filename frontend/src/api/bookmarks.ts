@@ -20,7 +20,7 @@ export const getBookmarks = async (token: string, collectionId?: string | null) 
 
 export const createBookmark = async (
   token: string,
-  data: { title: string; url: string; collectionId?: string; notes?: string }
+  data: { title: string; url: string; collectionId?: string }
 ) => {
   const response = await fetch(`${API_URL}/bookmarks`, {
     method: 'POST',
@@ -41,7 +41,7 @@ export const createBookmark = async (
 export const updateBookmark = async (
   token: string,
   id: string,
-  data: { title?: string; url?: string; collectionId?: string | null; notes?: string }
+  data: { title?: string; url?: string; collectionId?: string | null }
 ) => {
   const response = await fetch(`${API_URL}/bookmarks/${id}`, {
     method: 'PATCH',
