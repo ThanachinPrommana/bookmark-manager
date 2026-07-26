@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 mode: afk
 ---
 
@@ -16,8 +16,8 @@ Connect the Bookmarks and Collections models. Allow users to assign bookmarks to
 
 ## Acceptance criteria
 
-- [ ] Prisma schema defines the relationship between `Bookmark` and `Collection` with `SetNull` on delete.
-- [ ] Backend API supports filtering bookmarks by `collectionId`.
-- [ ] Deleting a collection turns its bookmarks into "Uncategorized" instead of deleting them.
-- [ ] Frontend UI allows selecting a collection when creating/editing a bookmark.
-- [ ] Frontend UI allows filtering the bookmark view by clicking on a collection (or viewing uncategorized).
+- [x] Prisma schema defines the relationship between `Bookmark` and `Collection` with `SetNull` on delete.
+- [x] Backend API supports filtering bookmarks by `collectionId`.
+- [x] Deleting a collection turns its bookmarks into "Uncategorized" instead of deleting them.
+- [x] Frontend UI allows selecting a collection when creating/editing a bookmark.
+- [x] Frontend UI allows filtering the bookmark view by clicking on a collection (or viewing uncategorized).

@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 mode: afk
 ---
 
@@ -16,8 +16,8 @@ Implement the core Bookmark functionality end-to-end, treating them as uncategor
 
 ## Acceptance criteria
 
-- [ ] Prisma schema includes `Bookmark` model (without collection linkage enforced yet, or nullable).
-- [ ] Backend API supports creating and listing bookmarks.
-- [ ] Backend enforces `ownerId` filtering for all bookmark queries.
-- [ ] Frontend UI allows users to add a new bookmark and view the list of all their bookmarks.
-- [ ] E2E privacy tests are extended to ensure Bookmarks are also strictly isolated between users.
+- [x] Prisma schema includes `Bookmark` model (without collection linkage enforced yet, or nullable).
+- [x] Backend API supports creating and listing bookmarks.
+- [x] Backend enforces `ownerId` filtering for all bookmark queries.
+- [x] Frontend UI allows users to add a new bookmark and view the list of all their bookmarks.
+- [x] E2E privacy tests are extended to ensure Bookmarks are also strictly isolated between users.
