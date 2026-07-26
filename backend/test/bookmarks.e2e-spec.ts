@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return */
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import request from 'supertest';
@@ -210,7 +211,11 @@ describe('Bookmarks (e2e)', () => {
 
       const bRes = await request(userAApp.getHttpServer())
         .post('/bookmarks')
-        .send({ title: 'Orphan Bookmark', url: 'https://orphan.example.com', collectionId })
+        .send({
+          title: 'Orphan Bookmark',
+          url: 'https://orphan.example.com',
+          collectionId,
+        })
         .expect(201);
       bookmarkId = bRes.body.id;
     });
@@ -306,7 +311,11 @@ describe('Bookmarks (e2e)', () => {
       // User B tries to assign a new bookmark to User A's collection
       await request(userBApp.getHttpServer())
         .post('/bookmarks')
-        .send({ title: 'User B Bookmark', url: 'https://b.com', collectionId: userACollectionId })
+        .send({
+          title: 'User B Bookmark',
+          url: 'https://b.com',
+          collectionId: userACollectionId,
+        })
         .expect(403);
     });
 
@@ -334,7 +343,11 @@ describe('Bookmarks (e2e)', () => {
       // User B tries to move it to User A's collection via PUT
       await request(userBApp.getHttpServer())
         .put(`/bookmarks/${userBBookmarkId}`)
-        .send({ title: 'User B Bookmark', url: 'https://b.com', collectionId: userACollectionId })
+        .send({
+          title: 'User B Bookmark',
+          url: 'https://b.com',
+          collectionId: userACollectionId,
+        })
         .expect(403);
     });
   });

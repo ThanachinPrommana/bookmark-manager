@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unused-vars */
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import request from 'supertest';
@@ -85,11 +86,11 @@ describe('Collections (e2e)', () => {
       const res = await request(userAApp.getHttpServer())
         .post('/collections')
         .send({ name: 'My Work Links' });
-        
+
       if (res.status !== 201) {
         console.error(res.body);
       }
-      
+
       expect(res.status).toBe(201);
       expect(res.body.id).toBeDefined();
       expect(res.body.name).toBe('My Work Links');

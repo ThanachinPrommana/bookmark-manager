@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call */
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, UnauthorizedException } from '@nestjs/common';
 import request from 'supertest';
@@ -46,8 +47,6 @@ describe('Auth (e2e)', () => {
   });
 
   it('GET /bookmarks (without auth) should return 401', () => {
-    return request(app.getHttpServer())
-      .get('/bookmarks')
-      .expect(401);
+    return request(app.getHttpServer()).get('/bookmarks').expect(401);
   });
 });

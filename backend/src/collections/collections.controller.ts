@@ -44,7 +44,10 @@ export class CollectionsController {
     @Body() createCollectionDto: CreateCollectionDto,
     @Req() req: AuthenticatedRequest,
   ) {
-    return this.collectionsService.create(createCollectionDto, req.user.ownerId);
+    return this.collectionsService.create(
+      createCollectionDto,
+      req.user.ownerId,
+    );
   }
 
   /** PUT /collections/:id — replace all fields (full update) */
@@ -54,7 +57,11 @@ export class CollectionsController {
     @Body() replaceCollectionDto: ReplaceCollectionDto,
     @Req() req: AuthenticatedRequest,
   ) {
-    return this.collectionsService.replace(id, replaceCollectionDto, req.user.ownerId);
+    return this.collectionsService.replace(
+      id,
+      replaceCollectionDto,
+      req.user.ownerId,
+    );
   }
 
   @Patch(':id')
