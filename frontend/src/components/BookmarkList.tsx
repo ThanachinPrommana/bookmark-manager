@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Container,
   Typography,
@@ -22,9 +23,10 @@ import {
   InputLabel,
   FormControl
 } from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import BookmarkIcon from '@mui/icons-material/Bookmark';
-import { getBookmarks, createBookmark, deleteBookmark } from '../api/bookmarks';
+import { getBookmarks, createBookmark, deleteBookmark, updateBookmark } from '../api/bookmarks';
 import { collectionsApi } from '../api/collections';
 import type { Collection } from '../api/collections';
 
@@ -34,15 +36,14 @@ export interface Bookmark {
   url: string;
   ownerId: string;
   collectionId?: string | null;
+  notes?: string | null;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface BookmarkListProps {
-  selectedCollectionId?: string | null;
-}
-
-export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
+export const BookmarkList = () => {
+  const [searchParams] = useSearchParams();
+  const selectedCollectionId = searchParams.get('collection') || 'all';
   const { getAccessTokenSilently } = useAuth0();
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   const [collections, setCollections] = useState<Collection[]>([]);
@@ -50,9 +51,11 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
   
   // Dialog state
   const [open, setOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
   const [url, setUrl] = useState('');
   const [collectionId, setCollectionId] = useState('');
+  const [notes, setNotes] = useState('');
 
   const fetchBookmarks = async () => {
     try {
@@ -86,17 +89,29 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCollectionId]);
 
-  const handleOpen = () => {
-    setTitle('');
-    setUrl('');
-    setCollectionId(selectedCollectionId && selectedCollectionId !== 'all' && selectedCollectionId !== 'uncategorized' ? selectedCollectionId : '');
+  const handleOpen = (bookmark?: Bookmark) => {
+    if (bookmark) {
+      setEditingId(bookmark.id);
+      setTitle(bookmark.title);
+      setUrl(bookmark.url);
+      setNotes(bookmark.notes || '');
+      setCollectionId(bookmark.collectionId || '');
+    } else {
+      setEditingId(null);
+      setTitle('');
+      setUrl('');
+      setNotes('');
+      setCollectionId(selectedCollectionId && selectedCollectionId !== 'all' && selectedCollectionId !== 'uncategorized' ? selectedCollectionId : '');
+    }
     setOpen(true);
   };
 
   const handleClose = () => {
     setOpen(false);
+    setEditingId(null);
     setTitle('');
     setUrl('');
+    setNotes('');
     setCollectionId('');
   };
 
@@ -105,11 +120,21 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
     
     try {
       const token = await getAccessTokenSilently();
-      await createBookmark(token, { 
-        title, 
-        url,
-        collectionId: collectionId || undefined
-      });
+      if (editingId) {
+        await updateBookmark(token, editingId, {
+          title,
+          url,
+          notes: notes || null,
+          collectionId: collectionId || null
+        });
+      } else {
+        await createBookmark(token, { 
+          title, 
+          url,
+          notes: notes || undefined,
+          collectionId: collectionId || undefined
+        });
+      }
       handleClose();
       fetchBookmarks();
     } catch (error) {
@@ -142,7 +167,7 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
         <Typography variant="h4" component="h1">
           My Bookmarks
         </Typography>
-        <Button variant="contained" color="secondary" onClick={handleOpen}>
+        <Button variant="contained" color="secondary" onClick={() => handleOpen()}>
           Add Bookmark
         </Button>
       </Box>
@@ -161,9 +186,14 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
                 key={bookmark.id}
                 divider
                 secondaryAction={
-                  <IconButton edge="end" aria-label="delete" onClick={() => handleDelete(bookmark.id)}>
-                    <DeleteIcon />
-                  </IconButton>
+                  <>
+                    <IconButton edge="end" aria-label="edit" onClick={() => handleOpen(bookmark)} sx={{ mr: 1 }}>
+                      <EditIcon />
+                    </IconButton>
+                    <IconButton edge="end" aria-label="delete" onClick={() => handleDelete(bookmark.id)}>
+                      <DeleteIcon />
+                    </IconButton>
+                  </>
                 }
               >
                 <BookmarkIcon color="action" sx={{ mr: 2 }} />
@@ -173,7 +203,18 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
                       {bookmark.title}
                     </Link>
                   }
-                  secondary={bookmark.url}
+                  secondary={
+                    <>
+                      <Typography component="span" variant="body2" color="text.primary" display="block">
+                        {bookmark.url}
+                      </Typography>
+                      {bookmark.notes && (
+                        <Typography component="span" variant="body2" color="text.secondary" display="block">
+                          {bookmark.notes}
+                        </Typography>
+                      )}
+                    </>
+                  }
                 />
               </ListItem>
             ))}
@@ -182,7 +223,7 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
       )}
 
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
-        <DialogTitle>New Bookmark</DialogTitle>
+        <DialogTitle>{editingId ? 'Edit Bookmark' : 'New Bookmark'}</DialogTitle>
         <DialogContent>
           <TextField
             autoFocus
@@ -202,6 +243,17 @@ export const BookmarkList = ({ selectedCollectionId }: BookmarkListProps) => {
             variant="outlined"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
+          />
+          <TextField
+            margin="dense"
+            label="Notes (optional)"
+            type="text"
+            fullWidth
+            multiline
+            rows={3}
+            variant="outlined"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
           />
           <FormControl fullWidth margin="dense" variant="outlined">
             <InputLabel>Collection</InputLabel>

@@ -22,6 +22,7 @@ model Bookmark {
   id           String      @id @default(cuid())
   title        String
   url          String
+  notes        String?
   ownerId      String
   collectionId String?
   collection   Collection? @relation(fields: [collectionId], references: [id], onDelete: SetNull)

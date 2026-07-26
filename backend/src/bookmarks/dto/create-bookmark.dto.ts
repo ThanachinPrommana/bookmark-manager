@@ -13,4 +13,8 @@ export class CreateBookmarkDto {
   @IsString()
   @IsOptional()
   collectionId?: string;
+
+  @IsString()
+  @IsOptional()
+  notes?: string;
 }
