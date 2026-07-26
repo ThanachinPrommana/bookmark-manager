@@ -122,3 +122,11 @@ dist-ssr
 
 # NestJS
 dist
+
+# Agent tools (not part of submission)
+.agents/
+.agent/
+.gemini/
+
+# SQLite dev database (not for source control)
+backend/dev.db
