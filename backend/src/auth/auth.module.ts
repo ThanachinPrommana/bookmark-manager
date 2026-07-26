@@ -5,10 +5,7 @@ import { MeController } from './me.controller';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [
-    ConfigModule,
-    PassportModule.register({ defaultStrategy: 'jwt' })
-  ],
+  imports: [ConfigModule, PassportModule.register({ defaultStrategy: 'jwt' })],
   controllers: [MeController],
   providers: [JwtStrategy],
   exports: [PassportModule],

@@ -52,7 +52,11 @@ export class BookmarksController {
     @Body() replaceBookmarkDto: ReplaceBookmarkDto,
     @Req() req: AuthenticatedRequest,
   ) {
-    return this.bookmarksService.replace(id, req.user.ownerId, replaceBookmarkDto);
+    return this.bookmarksService.replace(
+      id,
+      req.user.ownerId,
+      replaceBookmarkDto,
+    );
   }
 
   @Patch(':id')
@@ -61,7 +65,11 @@ export class BookmarksController {
     @Body() updateBookmarkDto: UpdateBookmarkDto,
     @Req() req: AuthenticatedRequest,
   ) {
-    return this.bookmarksService.update(id, req.user.ownerId, updateBookmarkDto);
+    return this.bookmarksService.update(
+      id,
+      req.user.ownerId,
+      updateBookmarkDto,
+    );
   }
 
   @Delete(':id')
